@@ -7,8 +7,8 @@ export const ChildSchema = z.object({
   middleName: z.string().trim().min(1).max(50).nullable().default(null),
   lastName: z.string().trim().min(2).max(50),
   gender: GenderSchema,
-  genderAtBirth: GenderSchema,
-  dateOfBirth: BirthDateSchema,
+  birthGender: GenderSchema,
+  birthDate: BirthDateSchema,
   address: AddressSchema,
 });
 

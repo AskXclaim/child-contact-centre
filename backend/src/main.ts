@@ -30,8 +30,8 @@ async function main(database: Storage): Promise<void> {
       middleName: null,
       lastName: "Smith",
       gender: "female",
-      genderAtBirth: "female",
-      dateOfBirth: "2020-06-15",
+      birthGender: "female",
+      birthDate: "2020-06-15",
       address: {
         addressLineOne: "10 High Street",
         addressLineTwo: null,

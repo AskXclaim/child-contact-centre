@@ -1,9 +1,13 @@
-import { RegisterChildUseCase, ChildRepository, RegisterChildCommand } from "../index";
-import { Id } from "../../../../shared/domain";
-import { IdGenerator } from "../../../../shared/domain";
+import { ChildRepository, RegisterChildCommand, RegisterChildUseCase } from "../index";
+import { Id, IdGenerator } from "../../../../shared/domain";
 import { Child } from "../../domain";
 import Parent from "../../../parent/domain/entities/Parent";
 import ParentRepository from "../../../parent/application/ports/ParentRepository";
+import { RegisterChildParent } from "./Schemas/RegisterChildParentSchema";
+import { ChildParentRelationship } from "./Schemas/ChildParentRelationshipSchema";
+import { RegisterChild } from "./Schemas/ChildSchema";
+
+type ParentDetails = { parentId: string; childParentRelationship: ChildParentRelationship };
 
 export default class RegisterChildService implements RegisterChildUseCase {
   constructor(
@@ -14,51 +18,64 @@ export default class RegisterChildService implements RegisterChildUseCase {
 
   async register(command: RegisterChildCommand): Promise<string> {
     // convert to child entity
-    const child = command.child;
-    const father = command.father;
-    const mother = command.mother;
 
     const fatherId = Id.create(this.idGenerator.generate());
     const motherId = Id.create(this.idGenerator.generate());
-    const childId = Id.create(this.idGenerator.generate());
-
-    const domainFather = Parent.create(
-      fatherId,
-      father.title,
-      father.firstName,
-      father.middleName,
-      father.lastName,
-      father.gender,
-      father.address,
-    );
-    const domainMother = Parent.create(
-      motherId,
-      mother.title,
-      mother.firstName,
-      mother.middleName,
-      mother.lastName,
-      mother.gender,
-      mother.address,
-    );
-    const domainChild = Child.create(
-      childId,
-      child.firstName,
-      child.middleName?.trim() || null,
-      child.lastName,
-      child.gender,
-      child.genderAtBirth,
-      child.dateOfBirth,
-      child.address,
-      [
-        { parentId: fatherId.value, role: "parent", relationship: "father" },
-        { parentId: motherId.value, role: "parent", relationship: "mother" },
-      ],
+    const domainFather = this.createDomainParent(fatherId, command.father);
+    const domainMother = this.createDomainParent(motherId, command.mother);
+    const domainChild = this.createDomainChild(
+      command.child,
+      this.getParentDetail(fatherId.value, command.Father.relationship),
+      this.getParentDetail(motherId.value, command.Mother.relationship),
     );
 
     await this.parentRepository.add(domainFather);
     await this.parentRepository.add(domainMother);
-    await this.childRepository.save(domainChild);
+    return await this.childRepository.save(domainChild);
+  }
 
-    return Promise.resolve(childId.value);
+  private createDomainParent(parentId: Id, parent: RegisterChildParent) {
+    return Parent.create(
+      parentId,
+      parent.title,
+      parent.firstName,
+      parent.middleName,
+      parent.lastName,
+      parent.gender,
+      parent.address,
+    );
+  }
+
+  private createDomainChild(
+    child: RegisterChild,
+    fatherDetails: ParentDetails,
+    motherDetails: ParentDetails,
+  ): Child {
+    return Child.create(
+      Id.create(this.idGenerator.generate()),
+      child.firstName,
+      child.middleName?.trim() || null,
+      child.lastName,
+      child.gender,
+      child.birthGender,
+      child.birthDate,
+      child.address,
+      [
+        {
+          parentId: fatherDetails.parentId,
+          role: fatherDetails.childParentRelationship.role,
+          relationship: fatherDetails.childParentRelationship.relationship,
+        },
+        {
+          parentId: motherDetails.parentId,
+          role: motherDetails.childParentRelationship.role,
+          relationship: motherDetails.childParentRelationship.relationship,
+        },
+      ],
+    );
+  }
+
+  private getParentDetail(parentId: string, relationship: ChildParentRelationship): ParentDetails {
+    return { parentId, childParentRelationship: relationship };
   }
 }
