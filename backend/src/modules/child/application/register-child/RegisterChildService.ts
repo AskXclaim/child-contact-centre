@@ -1,5 +1,5 @@
 import { ChildRepository, RegisterChildCommand, RegisterChildUseCase } from "../index";
-import { Id, IdGenerator } from "../../../../shared/domain";
+import { Id, IdGenerator } from "../../../shared/domain";
 import { Child } from "../../domain";
 import Parent from "../../../parent/domain/entities/Parent";
 import ParentRepository from "../../../parent/application/ports/ParentRepository";
@@ -7,7 +7,7 @@ import { RegisterChildParent } from "./Schemas/RegisterChildParentSchema";
 import { ChildParentRelationship } from "./Schemas/ChildParentRelationshipSchema";
 import { RegisterChild } from "./Schemas/ChildSchema";
 
-type ParentDetails = { parentId: string; childParentRelationship: ChildParentRelationship };
+type ParentDetail = { parentId: string; childParentRelationship: ChildParentRelationship };
 
 export default class RegisterChildService implements RegisterChildUseCase {
   constructor(
@@ -17,16 +17,14 @@ export default class RegisterChildService implements RegisterChildUseCase {
   ) {}
 
   async register(command: RegisterChildCommand): Promise<string> {
-    // convert to child entity
-
     const fatherId = Id.create(this.idGenerator.generate());
     const motherId = Id.create(this.idGenerator.generate());
     const domainFather = this.createDomainParent(fatherId, command.father);
     const domainMother = this.createDomainParent(motherId, command.mother);
     const domainChild = this.createDomainChild(
       command.child,
-      this.getParentDetail(fatherId.value, command.Father.relationship),
-      this.getParentDetail(motherId.value, command.Mother.relationship),
+      this.getParentDetail(fatherId.value, command.father.relationship),
+      this.getParentDetail(motherId.value, command.mother.relationship),
     );
 
     await this.parentRepository.add(domainFather);
@@ -48,8 +46,8 @@ export default class RegisterChildService implements RegisterChildUseCase {
 
   private createDomainChild(
     child: RegisterChild,
-    fatherDetails: ParentDetails,
-    motherDetails: ParentDetails,
+    fatherDetails: ParentDetail,
+    motherDetails: ParentDetail,
   ): Child {
     return Child.create(
       Id.create(this.idGenerator.generate()),
@@ -75,7 +73,7 @@ export default class RegisterChildService implements RegisterChildUseCase {
     );
   }
 
-  private getParentDetail(parentId: string, relationship: ChildParentRelationship): ParentDetails {
+  private getParentDetail(parentId: string, relationship: ChildParentRelationship): ParentDetail {
     return { parentId, childParentRelationship: relationship };
   }
 }

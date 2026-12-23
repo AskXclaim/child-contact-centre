@@ -12,7 +12,11 @@ export default class ChildMapper {
       birthGender: child.genderAtBirth,
       birthDate: new Date(child.dateOfBirth.value),
       address: { ...child.address, postCode: child.address.postCode.value },
-      parents: child.parents,
+      parents: child.parents.map((parent) => ({
+        parentId: parent.parentId,
+        role: parent.role,
+        relationship: parent.relationship,
+      })),
     };
   };
 }

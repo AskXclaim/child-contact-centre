@@ -1,6 +1,6 @@
 import DomainError from "./errors/DomainError";
 import { DomainErrorCode } from "./errors/DomainErrorCode";
-import IdGenerator from "./ports/IdGenerator";
+import IdGenerator from "../application/ports/IdGenerator";
 
 import Address from "./value-objects/Address";
 import Id from "./value-objects/Id";

@@ -3,9 +3,11 @@ import config from "./config";
 import { MongooseMongodb, Storage } from "./bootstrap";
 import express from "express";
 import { RegisterChildCommand, RegisterChildService } from "./modules/child/application";
-import { UuidGenerator } from "./shared/infrastructure";
 import { MongoChildRepository } from "./modules/child/infrastructure";
 import MongoParentRepository from "./modules/parent/infrastructure/persistence/mongodb/MongoParentRepository";
+import { ParentRole } from "./modules/child/domain/enums/ParentRole";
+import { ParentRelationship } from "./modules/child/domain/enums/ParentRelationship";
+import UuidGenerator from "./modules/shared/application/generators/UuidGenerator";
 
 console.log("Child contact centre Node Web API App");
 
@@ -55,6 +57,10 @@ async function main(database: Storage): Promise<void> {
         country: "United Kingdom",
         postCode: "SW1A 1AA",
       },
+      relationship: {
+        role: ParentRole.parent,
+        relationship: ParentRelationship.father,
+      },
     },
     mother: {
       title: "Mrs",
@@ -69,6 +75,10 @@ async function main(database: Storage): Promise<void> {
         county: null,
         country: "United Kingdom",
         postCode: "SW1A 1AA",
+      },
+      relationship: {
+        role: ParentRole.parent,
+        relationship: ParentRelationship.mother,
       },
     },
   };

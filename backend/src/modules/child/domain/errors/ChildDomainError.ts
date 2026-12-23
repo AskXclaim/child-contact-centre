@@ -1,5 +1,5 @@
 import { ChildDomainErrorCode } from "./ChildDomainErrorCode";
-import ContactCentreError from "../../../../shared/ports/ContactCentreError";
+import ContactCentreError from "../../../shared/ports/ContactCentreError";
 
 export default class ChildDomainError extends ContactCentreError {
   readonly code: string;

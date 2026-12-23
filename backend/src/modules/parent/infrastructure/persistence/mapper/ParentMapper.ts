@@ -1,6 +1,6 @@
 import { Parent } from "../../../domain/index";
 import { ParentDocument } from "../mongodb/schemas/ParentSchema";
-import { Id } from "../../../../../shared/domain";
+import { Id } from "../../../../shared/domain";
 import { GenderType, TitleType } from "../../../../../shared/types";
 import AddressType from "../../../../../shared/types/AddressType";
 import ParentData from "../ports/ParentData";

@@ -7,5 +7,5 @@ export const ParentRelationship = [
   "guardian",
   "foster_carer",
   "other",
-];
-export type ParentRelationship = (typeof ParentRelationship)[keyof typeof ParentRelationship];
+] as const;
+export type ParentRelationship = (typeof ParentRelationship)[number];

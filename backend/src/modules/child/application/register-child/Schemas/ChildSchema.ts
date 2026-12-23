@@ -1,4 +1,4 @@
-import { AddressSchema, GenderSchema } from "../../../../shared";
+import { AddressSchema, GenderSchema } from "../../../../shared/application";
 import { BirthDateSchema } from "./BirthDateSchema";
 import * as z from "zod";
 

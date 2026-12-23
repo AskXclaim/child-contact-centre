@@ -1,4 +1,4 @@
-import ContactCentreError from "../../../../../shared/ports/ContactCentreError";
+import ContactCentreError from "../../../../shared/ports/ContactCentreError";
 import { ChildPersistenceErrorCode } from "./ChildPersistenceErrorCode";
 
 export default class ChildPersistenceError extends ContactCentreError {

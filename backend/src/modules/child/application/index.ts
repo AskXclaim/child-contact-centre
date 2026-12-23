@@ -1,9 +1,9 @@
-import { BirthDateSchema, DateOfBirth } from "./register-child/RegisterChildParentSchema/BirthDateSchema";
-import { ChildSchema, RegisterChild } from "./register-child/RegisterChildParentSchema/ChildSchema";
+import { BirthDateSchema, DateOfBirth } from "./register-child/Schemas/BirthDateSchema";
+import { ChildSchema, RegisterChild } from "./register-child/Schemas/ChildSchema";
 import {
   RegisterChildCommandSchema,
   RegisterChildCommand,
-} from "./register-child/RegisterChildParentSchema/RegisterChildCommandSchema";
+} from "./register-child/Schemas/RegisterChildCommandSchema";
 import RegisterChildService from "./register-child/RegisterChildService";
 import RegisterChildUseCase from "./register-child/RegisterChildUseCase";
 import ChildRepository from "./ports/ChildRepository";

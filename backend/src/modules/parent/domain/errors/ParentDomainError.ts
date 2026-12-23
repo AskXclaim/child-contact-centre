@@ -1,4 +1,4 @@
-import ContactCentreError from "../../../../shared/ports/ContactCentreError";
+import ContactCentreError from "../../../shared/ports/ContactCentreError";
 import { ParentDomainErrorCode } from "./ParentDomainErrorCode";
 
 export default class ParentDomainError extends ContactCentreError {

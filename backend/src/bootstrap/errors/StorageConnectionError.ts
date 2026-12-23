@@ -1,4 +1,4 @@
-import ContactCentreError from "../../shared/ports/ContactCentreError";
+import ContactCentreError from "../../modules/shared/ports/ContactCentreError";
 import { StorageConnectionErrorCode } from "./StorageConnectionErrorCode";
 
 export default class StorageConnectionError extends ContactCentreError {

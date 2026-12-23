@@ -1,4 +1,4 @@
-import { DomainErrorCode } from "../../../../shared/domain";
+import { DomainErrorCode } from "../../../shared/domain";
 
 export const ParentDomainErrorCode = {
   ...DomainErrorCode,

@@ -1,7 +1,7 @@
-import { Address, Id, Name } from "../../../../shared/domain";
+import { Address, Id, Name } from "../../../shared/domain";
 import { AddressType, GenderType, TitleType } from "../../../../shared/types";
 import ParentDomainError from "../errors/ParentDomainError";
-import ContactCentreError from "../../../../shared/ports";
+import ContactCentreError from "../../../shared/ports";
 
 export default class Parent {
   private constructor(
